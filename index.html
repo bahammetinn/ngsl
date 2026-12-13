@@ -78,6 +78,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .done{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;padding:24px 8px}
 .done h2{font-size:32px;line-height:1.1;margin:0}
 .done p{margin:0;color:var(--mute)}
+.done .primary,.done .ghost{flex:none;width:100%}
 .small{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
 </style>
 <section class="view" id="v-study">
@@ -101,6 +102,59 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
     <button class="primary" id="moreBtn">10 yeni kelime daha</button>
     <button class="ghost" id="reviewBtn">Zorlandıklarımı tekrar et</button>
   </div>
+</section>
+
+
+<!-- ========== YARIŞ ========== -->
+<style>
+.rtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.rtabs button{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-size:26px;font-weight:800;color:var(--mute);display:grid;place-items:center}
+.rtabs button svg{width:84px;height:34px}
+.rtabs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:light-dark(#e3eefb,#16303f)}
+.lv{display:flex;flex-direction:column;gap:10px}
+.lv button{display:grid;grid-template-columns:52px minmax(0,1fr) 16px;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);min-height:80px}
+.lv .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--mute)}
+.lv .ic svg{width:26px;height:26px}
+.lv button.cur{border-color:var(--blue);color:var(--blue)}
+.lv button.cur .ic{color:var(--blue);background:light-dark(#e3eefb,#16303f)}
+.lv button.done .ic{color:var(--ink)}
+.lv button:disabled{opacity:.4;cursor:default}
+.lv .t{font-size:18px;font-weight:800;display:block}
+.lv .r{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
+.lv .chev{color:var(--mute)}
+.stars{color:#e6a700;letter-spacing:1px}
+.gtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:#fff;display:grid;place-items:center}
+.back svg{width:22px;height:22px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:22px 0 12px}
+.tile{min-height:clamp(66px,10.5vh,92px);border-radius:18px;border:2px solid transparent;background:var(--card);font-size:clamp(17px,5vw,23px);font-weight:700;padding:6px 8px;line-height:1.15;overflow-wrap:anywhere;transition:background .15s,border-color .15s,transform .1s;display:grid;place-items:center}
+.tile:active{transform:scale(.97)}
+.tile svg{width:30px;height:30px;color:var(--blue)}
+.tile.sel{border-color:var(--blue);background:light-dark(#e3eefb,#16303f)}
+.tile.ok{background:var(--ok);color:#fff}.tile.ok svg{color:#fff}
+.tile.bad{background:var(--bad);color:#fff;animation:shake .3s}.tile.bad svg{color:#fff}
+.tile.gone{visibility:hidden}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.rres{background:var(--card);border-radius:24px;padding:26px 20px;margin:22px 0;text-align:center;display:flex;flex-direction:column;gap:12px}
+.rres h2{margin:0;font-size:30px;line-height:1.1}
+.rres .big{font-size:36px}
+.rres p{margin:0;color:var(--mute)}
+.rres .btnrow{flex-direction:column}
+body.playing .tabs{display:none}
+body.playing .app{padding-bottom:calc(env(safe-area-inset-bottom) + 20px)}
+</style>
+<section class="view hide" id="v-race">
+ <div id="rList">
+  <div class="head"><h2>Yarışma modu</h2><p id="rSub">Süre bitmeden bütün eşleştirmeleri tamamla. Kelimeler 2.809 kelimenin tamamından rastgele gelir.</p></div>
+  <div class="rtabs"><button data-t="abc" aria-pressed="true">ABC</button><button data-t="aud" aria-pressed="false" aria-label="Sesli mod"><svg viewBox="0 0 84 34" fill="currentColor"><rect x="2" y="4" width="5" height="26" rx="2.5"/><rect x="11" y="9" width="5" height="16" rx="2.5"/><rect x="20" y="2" width="5" height="30" rx="2.5"/><rect x="29" y="12" width="5" height="10" rx="2.5"/><rect x="38" y="13" width="5" height="8" rx="2.5"/><rect x="47" y="6" width="5" height="22" rx="2.5"/><rect x="56" y="2" width="5" height="30" rx="2.5"/><rect x="65" y="8" width="5" height="18" rx="2.5"/><rect x="74" y="13" width="5" height="8" rx="2.5"/></svg></button></div>
+  <div class="lv" id="lv"></div>
+ </div>
+ <div id="rGame" class="hide">
+  <div class="gtop"><button class="back" id="rBack" aria-label="Bölümden çık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rings" id="rRings"></div><span></span></div>
+  <div class="board" id="board"></div>
+  <p class="small" id="rProg"></p>
+  <div class="rres hide" id="rRes"><h2 id="rResT"></h2><div class="big stars" id="rResS"></div><p id="rResP"></p><div class="btnrow" id="rResB"></div></div>
+ </div>
 </section>
 
 <!-- ========== HARİTA ========== -->
@@ -175,6 +229,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 </style>
 <nav class="tabs"><div>
   <button data-v="study" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Çalış</button>
+  <button data-v="race"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg>Yarış</button>
   <button data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Harita</button>
   <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ayarlar</button>
 </div></nav>
@@ -190,7 +245,7 @@ const dayNum=(d=new Date())=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.
 const fmtDay=n=>{const d=new Date(n*864e5);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
 
 /* ---------- durum ---------- */
-const fresh=()=>({v:1,w:{},cfg:{perDay:20,start:101,mode:'mix',auto:0},day:{n:0,done:0,newN:0,extra:0},streak:0,last:0,run:0,best:0});
+const fresh=()=>({race:{abc:{},aud:{}},rbest:0,rmiss:{},v:1,w:{},cfg:{perDay:20,start:101,mode:'mix',auto:0},day:{n:0,done:0,newN:0,extra:0},streak:0,last:0,run:0,best:0});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 // eski quiz'deki hatalı kelimeleri tekrar kutusuna al (bir kez)
@@ -291,7 +346,8 @@ function finish(){cur=null;$('doneBox').classList.remove('hide');
  $('doneText').textContent=`Bugün ${S.day.done} kart çalıştın. Yarın ${tom} tekrar ve ${Math.min(S.cfg.perDay,left)} yeni kelime var. Öğrenilen: ${learned} / ${N}.`;
  drawRings()}
 $('moreBtn').onclick=()=>{S.day.extra+=10;save();build();show()};
-$('reviewBtn').onclick=()=>{const hard=Object.entries(S.w).filter(([r,x])=>x.bad>0).sort((a,b)=>b[1].bad-a[1].bad).slice(0,15).map(([r])=>({r:+r,t:1}));
+$('reviewBtn').onclick=()=>{const sc={};Object.entries(S.w).forEach(([r,x])=>{if(x.bad>0)sc[r]=(sc[r]||0)+x.bad});Object.entries(S.rmiss||{}).forEach(([r,n])=>sc[r]=(sc[r]||0)+n);
+ const hard=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,15).map(([r])=>({r:+r,t:1}));
  if(!hard.length){$('doneText').textContent='Henüz zorlandığın kelime yok.';return}queue=shuffle(hard);show()};
 document.addEventListener('keydown',e=>{if($('v-study').classList.contains('hide')||document.activeElement===$('typed'))return;
  if(e.key==='Enter'&&!$('nextBtn').classList.contains('hide')){show();return}
@@ -339,9 +395,102 @@ $('impFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(restore)}
 let wipeArm=0;$('wipeBtn').onclick=()=>{if(!wipeArm){wipeArm=1;$('wipeBtn').textContent='Emin misin? Silmek için tekrar dokun';setTimeout(()=>{wipeArm=0;$('wipeBtn').textContent='Tüm ilerlemeyi sil'},4000);return}
  S=fresh();save();build();renderSet();wipeArm=0;$('wipeBtn').textContent='Tüm ilerlemeyi sil';msg('İlerleme silindi.')};
 
+
+/* ---------- yarış ---------- */
+const LV=[];for(let k=0;k<15;k++){const p=20+5*k,b=4*p;LV.push([p,b],[p,b-Math.round(p/2)])}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const IC={done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ cur:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 5c1 4 4 6.5 7 7.5M10 5c-1 3.5-3.5 6-7 7.5"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0zm3 4a1.5 1.5 0 0 0-.75 2.8V18h1.5v-1.2A1.5 1.5 0 0 0 12 14z"/></svg>'};
+const CHEV='<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
+const strip=s=>s.replace(/\s*\(.*?\)/g,'').trim();
+const fmtT=x=>{x=Math.round(x);return x>=60?`${Math.floor(x/60)} dk ${x%60} sn`:`${x} sn`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+let rTab='abc',G=null;
+
+function raceList(){
+ if(!S.race)S.race={abc:{},aud:{}};if(!S.race[rTab])S.race[rTab]={};
+ document.querySelectorAll('.rtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===rTab));
+ const rec=S.race[rTab];let curI=-1;
+ const stars=Object.values(rec).reduce((a,x)=>a+x.s,0);
+ $('rSub').textContent=`Süre bitmeden bütün eşleştirmeleri tamamla. Kelimeler 2.809 kelimeden rastgele gelir. Yıldız: ${stars} / ${LV.length*3}.`;
+ $('lv').innerHTML=LV.map(([p,t],i)=>{const r=rec[i],open=i===0||rec[i-1];if(open&&!r&&curI<0)curI=i;
+  const cls=r?'done':open?'cur':'';
+  const sub=r?`<span class="r"><span>⏱ ${fmtT(r.t)}</span><span>✕ ${r.m}</span><span class="stars">${starStr(r.s)}</span></span>`:'';
+  return `<button class="${cls}" data-i="${i}" ${open?'':'disabled'}><span class="ic">${r?IC.done:open?IC.cur:IC.lock}</span><span><span class="t">${p} eşleştirme · ${t} sn</span>${sub}</span>${CHEV}</button>`}).join('');
+ [...$('lv').children].forEach(b=>b.onclick=()=>startRace(+b.dataset.i));
+ const c=$('lv').querySelector('.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),30);
+}
+document.querySelectorAll('.rtabs button').forEach(b=>b.onclick=()=>{rTab=b.dataset.t;raceList()});
+
+function pickPairs(n){const out=[];for(const i of shuffle([...Array(N).keys()])){const w=W[i];if(!out.some(o=>clash(o,w)))out.push(w);if(out.length>=n)break}return out}
+function intro(){if(G.next>=G.N)return null;const k=G.next++;G.pend.set(k,{l:false,r:false});return k}
+function startRace(i){
+ const [p,t]=LV[i];if(G&&G.iv)clearInterval(G.iv);
+ G={i,N:p,T:t,el:0,pairs:pickPairs(p),next:0,pend:new Map(),L:[],R:[],sel:null,done:0,miss:0,run:0,last:performance.now(),over:false,lock:false};
+ for(let s=0;s<5;s++){const k=intro();G.pend.get(k).l=G.pend.get(k).r=true}
+ const ks=[...G.pend.keys()];G.L=shuffle(ks.slice());G.R=shuffle(ks.slice());
+ $('rList').classList.add('hide');$('rGame').classList.remove('hide');$('rRes').classList.add('hide');$('board').classList.remove('hide');
+ document.body.classList.add('playing');window.scrollTo(0,0);
+ drawBoard();drawRR();
+ G.iv=setInterval(()=>{const now=performance.now();if(!document.hidden&&!G.over)G.el+=(now-G.last)/1000;G.last=now;drawRR();if(G.T-G.el<=0&&!G.over)endRace(false)},200);
+}
+function drawRR(){const left=Math.max(0,G.T-G.el);
+ $('rRings').innerHTML=ring(S.rbest||0,1,'var(--blue)','En iyi')+ring(G.run,S.rbest?G.run/S.rbest:0,'var(--green)','Seri')+ring(Math.ceil(left),left/G.T,'var(--violet)','Zaman');
+ $('rProg').textContent=`${G.done} / ${G.N} eşleştirme · Doğru eşleşmelerin hepsi aynı anda görünmez, doğru olanları seçerek devam et.`}
+function tileH(side,s){const k=G[side][s];if(k==null)return `<button class="tile gone" disabled aria-hidden="true"></button>`;
+ const w=G.pairs[k],sel=G.sel&&G.sel.side===side&&G.sel.s===s?' sel':'';
+ const inner=side==='L'?(rTab==='aud'?SPK:esc(w.en)):esc(strip(w.tr));
+ const al=side==='L'&&rTab==='aud'?' aria-label="Kelimeyi dinle"':'';
+ return `<button class="tile${sel}" data-side="${side}" data-s="${s}"${al}>${inner}</button>`}
+function drawBoard(){let h='';for(let s=0;s<5;s++)h+=tileH('L',s)+tileH('R',s);$('board').innerHTML=h}
+const tileEl=(side,s)=>$('board').querySelector(`[data-side="${side}"][data-s="${s}"]`);
+$('board').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||!G||G.over||G.lock||b.disabled)return;
+ const side=b.dataset.side,s=+b.dataset.s;
+ if(side==='L'&&rTab==='aud')say(G.pairs[G.L[s]].en);
+ if(G.sel&&G.sel.side!==side){const ls=side==='L'?s:G.sel.s,rs=side==='R'?s:G.sel.s;G.sel=null;judge(ls,rs)}
+ else{G.sel=(G.sel&&G.sel.side===side&&G.sel.s===s)?null:{side,s};drawBoard()}});
+function judge(ls,rs){const kL=G.L[ls],kR=G.R[rs],a=tileEl('L',ls),b=tileEl('R',rs);
+ document.querySelectorAll('.tile.sel').forEach(t=>t.classList.remove('sel'));
+ if(kL===kR){G.done++;G.run++;if(G.run>(S.rbest||0)){S.rbest=G.run;save()}
+  a.classList.add('ok');b.classList.add('ok');G.lock=true;
+  G.pend.delete(kL);G.L[ls]=null;G.R[rs]=null;
+  if(G.done>=G.N){setTimeout(()=>endRace(true),250);return}
+  refill(ls,rs);setTimeout(()=>{G.lock=false;drawBoard()},230)}
+ else{G.miss++;G.run=0;const w=G.pairs[kL];S.rmiss[w.r]=(S.rmiss[w.r]||0)+1;save();
+  a.classList.add('bad');b.classList.add('bad');G.lock=true;setTimeout(()=>{G.lock=false;drawBoard()},380)}
+ drawRR()}
+function refill(ls,rs){const any=a=>a[Math.floor(Math.random()*a.length)];
+ const cl=[...G.pend].filter(([k,v])=>v.r&&!v.l).map(([k])=>k);
+ const kl=cl.length?any(cl):intro();if(kl!=null)G.pend.get(kl).l=true;G.L[ls]=kl;
+ const cr=[...G.pend].filter(([k,v])=>v.l&&!v.r&&k!==kl).map(([k])=>k);
+ let kr=cr.length?any(cr):intro();if(kr==null&&kl!=null&&!G.pend.get(kl).r)kr=kl;
+ if(kr!=null)G.pend.get(kr).r=true;G.R[rs]=kr;
+ ensureMatch()}
+function ensureMatch(){const keys=[...G.pend.keys()];if(!keys.length)return;
+ if(keys.some(k=>G.L.includes(k)&&G.R.includes(k)))return;
+ let kL=G.L.find(k=>k!=null);
+ if(kL==null){const kR=G.R.find(k=>k!=null);if(kR==null)return;G.L[G.L.indexOf(null)]=kR;G.pend.get(kR).l=true;return}
+ let s=G.R.indexOf(null);if(s<0)s=Math.floor(Math.random()*5);const old=G.R[s];if(old!=null)G.pend.get(old).r=false;G.R[s]=kL;G.pend.get(kL).r=true}
+function endRace(ok){G.over=true;clearInterval(G.iv);G.iv=null;
+ $('board').classList.add('hide');$('rRes').classList.remove('hide');
+ const i=G.i,btn=(id,t,cls)=>`<button class="${cls}" id="${id}">${t}</button>`;let b='';
+ if(ok){const t=Math.round(G.el*10)/10,st=G.miss===0?3:G.miss<=2?2:1,prev=S.race[rTab][i];
+  const better=!prev||st>prev.s||(st===prev.s&&t<prev.t);if(better)S.race[rTab][i]={t,m:G.miss,s:st};save();
+  $('rResT').textContent=better&&prev?'Yeni rekor!':'Bölüm tamam!';$('rResS').textContent=starStr(st);
+  $('rResP').textContent=`${G.N} eşleştirmeyi ${fmtT(t)} içinde, ${G.miss} hatayla bitirdin. Kalan süre: ${fmtT(G.T-G.el)}.`;
+  if(i+1<LV.length)b+=btn('rNext','Sonraki bölüm','primary')}
+ else{$('rResT').textContent='Süre doldu';$('rResS').textContent='';
+  $('rResP').textContent=`${G.N} eşleştirmenin ${G.done} tanesini yaptın, ${G.miss} hata. Bir daha dene!`}
+ b+=btn('rAgain','Tekrar oyna',ok?'ghost':'primary')+btn('rToList','Bölüm listesi','ghost');$('rResB').innerHTML=b;
+ if($('rNext'))$('rNext').onclick=()=>startRace(i+1);$('rAgain').onclick=()=>startRace(i);$('rToList').onclick=quitRace;
+ drawRR()}
+function quitRace(){if(G&&G.iv)clearInterval(G.iv);G=null;document.body.classList.remove('playing');$('rGame').classList.add('hide');$('rList').classList.remove('hide');raceList()}
+$('rBack').onclick=quitRace;
+
 /* ---------- sekmeler ---------- */
 function go(v){document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- ['study','map','set'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+ ['study','race','map','set'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('rings').classList.toggle('hide',v==='race');if(v==='race')raceList();
  if(v==='map')renderMap();if(v==='set')renderSet();if(v==='study'){if(!cur||!queue.length||queue[0]!==cur){build();show()}}
  window.scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));

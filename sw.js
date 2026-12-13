@@ -1,6 +1,6 @@
 // Uygulamayı internetsiz çalıştırmak için dosyaları telefona kaydeder.
-// Uygulamayı güncellediğinde aşağıdaki sürüm adını değiştir (ör. ngsl-v2).
-const CACHE = 'ngsl-v1';
+// Uygulamayı güncellediğinde aşağıdaki sürüm adını değiştir (ör. ngsl-v3).
+const CACHE = 'ngsl-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
